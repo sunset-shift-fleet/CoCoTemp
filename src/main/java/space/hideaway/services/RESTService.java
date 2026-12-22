@@ -195,9 +195,9 @@ public class RESTService
         // Filters the results to Site objects.
         for (Object o : resultList)
         {
-            if (o instanceof Site)
+            if (o instanceof Site site)
             {
-                siteList.add(((Site) o));
+                siteList.add(site);
             }
         }
         return siteList.stream().sorted(Comparator.comparing(Site::getSiteName)).collect(Collectors.toList());

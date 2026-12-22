@@ -20,6 +20,7 @@ import space.hideaway.repositories.UserRepository;
 import space.hideaway.services.data.DataService;
 
 import java.util.*;
+import java.util.concurrent.ThreadLocalRandom;
 
 /**
  * Created by Justin
@@ -97,8 +98,8 @@ public class ScheduleService {
         userRepository.save(hiddenAcc);
 
         for (int i = 0; i < 100; i++) {
-            double rand = (Math.random()-.5)*13;
-            double rand2 = (Math.random()-.5)*13;
+            double rand = (ThreadLocalRandom.current().nextDouble()-.5)*13;
+            double rand2 = (ThreadLocalRandom.current().nextDouble()-.5)*13;
             Site site = createSite(
                     user, "A site for local testing.",
                     37 + rand2,-95 + rand,"Test Site " + i);
@@ -208,7 +209,7 @@ public class ScheduleService {
     private List<Data> createRandomData(Site site, User user) {
         List<Data> dataList = new ArrayList<Data>();
         for(int i = 0; i < 100; i++) {
-            double random = Math.random() * 49 + 1;
+            double random = ThreadLocalRandom.current().nextDouble() * 49 + 1;
             Data data = new Data();
             data.setUserID(user.getId().intValue());
             data.setSiteID(site.getId());

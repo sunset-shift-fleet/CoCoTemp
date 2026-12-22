@@ -18,6 +18,11 @@ public class FormatUtils
      */
     public static String doubleToVisualString(double d)
     {
+        if (Double.isNaN(d))
+        {
+            // Java 8 (COMPAT locale data) formatted NaN as U+FFFD; CLDR gives "NaN". Keep old output.
+            return "\uFFFD";
+        }
         DecimalFormat decimalFormat = new DecimalFormat("#.##");
         return decimalFormat.format(d);
     }
