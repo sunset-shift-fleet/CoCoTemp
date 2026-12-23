@@ -20,8 +20,8 @@ public class FormatUtils
     {
         if (Double.isNaN(d))
         {
-            // JDK 8 formatted NaN as U+FFFD; JDK 9+ (CLDR) returns "NaN". Keep the old output.
-            return "\ufffd";
+            // JDK 11+ formats NaN as "NaN"; earlier JDKs returned U+FFFD. Keep the old output.
+            return "\uFFFD";
         }
         DecimalFormat decimalFormat = new DecimalFormat("#.##");
         return decimalFormat.format(d);
