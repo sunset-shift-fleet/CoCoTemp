@@ -1,7 +1,6 @@
 
 package space.hideaway.services;
 
-import jdk.jfr.events.ExceptionThrownEvent;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.MessageSource;
 import org.springframework.core.env.Environment;

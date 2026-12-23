@@ -202,8 +202,8 @@ public class SearchController {
         // Filters the results to Site objects.
         List<Site> siteList = new ArrayList<>();
         for (Object o : resultList) {
-            if (o instanceof Site) {
-                siteList.add(((Site) o));
+            if (o instanceof Site site) {
+                siteList.add(site);
             }
         }
 

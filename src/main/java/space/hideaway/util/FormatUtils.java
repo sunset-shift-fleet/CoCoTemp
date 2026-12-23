@@ -18,6 +18,11 @@ public class FormatUtils
      */
     public static String doubleToVisualString(double d)
     {
+        if (Double.isNaN(d))
+        {
+            // JDK 11+ formats NaN as "NaN"; earlier JDKs returned U+FFFD. Keep the old output.
+            return "\uFFFD";
+        }
         DecimalFormat decimalFormat = new DecimalFormat("#.##");
         return decimalFormat.format(d);
     }
